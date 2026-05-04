@@ -1,7 +1,39 @@
+# Dependencies
 node_modules/
+
+# Build output
 dist/
+dist-electron/
 release/
 .vite/
-*.log
+out/
+
+# IDE
+.vscode/*
+!.vscode/settings.json
+.idea/
+
+# OS
 .DS_Store
 Thumbs.db
+Desktop.ini
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test
+coverage/
+
+# TypeScript
+*.tsbuildinfo
+
+# Misc
+*.swp
+*.swo
+*~
