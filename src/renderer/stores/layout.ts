@@ -10,6 +10,7 @@ function createPanel(modelId: string | null = null): PanelState {
     modelId,
     isLoading: false,
     title: modelId ? `会话 #${panelCounter}` : '选择模型',
+    closing: false,
   }
 }
 
@@ -54,12 +55,37 @@ export const useLayoutStore = defineStore('layout', () => {
     }
   }
 
-  function assignModel(panelId: string, modelId: string) {
+  async function assignModel(panelId: string, modelId: string) {
     const panel = panels.value.find(p => p.id === panelId)
-    if (panel) {
-      panel.modelId = modelId
-      panel.isLoading = true
-      panel.title = `会话`
+    if (!panel) return
+
+    // 1. If panel already has a model, save its cookies before switching
+    if (panel.modelId && panel.modelId !== modelId) {
+      const oldModel = panel.modelId
+      // partition naming convention: persist:{modelId}
+      const oldPartition = `persist:${oldModel}`
+      try {
+        if ((window as any).electronAPI?.saveCookies) {
+          await (window as any).electronAPI.saveCookies(oldModel, oldPartition)
+        }
+      } catch (e) {
+        console.warn(`Failed to save cookies for ${oldModel}:`, e)
+      }
+    }
+
+    // 2. Switch model
+    panel.modelId = modelId
+    panel.isLoading = true
+    panel.title = `会话`
+
+    // 3. Restore saved cookies for the new model
+    const newPartition = `persist:${modelId}`
+    try {
+      if ((window as any).electronAPI?.restoreCookies) {
+        await (window as any).electronAPI.restoreCookies(modelId, newPartition)
+      }
+    } catch (e) {
+      console.warn(`Failed to restore cookies for ${modelId}:`, e)
     }
   }
 
@@ -70,12 +96,20 @@ export const useLayoutStore = defineStore('layout', () => {
     }
   }
 
+  function setPanelClosing(panelId: string, closing: boolean) {
+    const panel = panels.value.find(p => p.id === panelId)
+    if (panel) {
+      panel.closing = closing
+    }
+  }
+
   function clearPanel(panelId: string) {
     const panel = panels.value.find(p => p.id === panelId)
     if (panel) {
       panel.modelId = null
       panel.isLoading = false
       panel.title = '选择模型'
+      panel.closing = false
     }
   }
 
@@ -93,6 +127,7 @@ export const useLayoutStore = defineStore('layout', () => {
     setLayout,
     assignModel,
     setPanelLoading,
+    setPanelClosing,
     clearPanel,
     setSplitRatio,
   }

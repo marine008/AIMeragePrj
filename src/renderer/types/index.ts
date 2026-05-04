@@ -12,6 +12,7 @@ export interface PanelState {
   modelId: string | null  // which model is assigned
   isLoading: boolean
   title: string           // session title
+  closing: boolean        // true while flushing cookies before destroy
 }
 
 export type LayoutMode = 'single' | 'horizontal' | 'vertical' | 'quad'

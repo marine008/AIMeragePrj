@@ -37,3 +37,6 @@ coverage/
 *.swp
 *.swo
 *~
+
+# Cookie persistence (contains login credentials)
+cookies.json

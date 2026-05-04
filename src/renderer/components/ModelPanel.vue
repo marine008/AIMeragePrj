@@ -56,8 +56,10 @@
         </svg>
       </button>
       <button
-        @click.stop="layoutStore.clearPanel(panel.id)"
+        @click.stop="handleClose"
+        :disabled="panel.closing"
         class="p-0.5 rounded-full hover:bg-surface-muted/80 transition-colors"
+        :class="{ 'opacity-40 cursor-not-allowed': panel.closing }"
         title="关闭模型"
       >
         <svg class="w-[12px] h-[12px] text-text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -67,11 +69,22 @@
       </button>
     </div>
 
-    <!-- Loading indicator -->
-    <div v-if="panel.isLoading" class="absolute inset-0 flex items-center justify-center bg-surface/80 z-10">
+    <!-- Opening Loading indicator -->
+    <div v-if="panel.isLoading && !panel.closing" class="absolute inset-0 flex items-center justify-center bg-surface/80 z-10">
       <div class="flex flex-col items-center gap-3">
         <div class="w-8 h-8 border-2 border-brand border-t-transparent rounded-full loading-spinner"></div>
         <span class="text-text-muted text-sm">正在加载 {{ model?.name }}...</span>
+      </div>
+    </div>
+
+    <!-- Closing Loading indicator -->
+    <div v-if="panel.closing" class="absolute inset-0 flex items-center justify-center bg-surface/80 z-30">
+      <div class="flex flex-col items-center gap-3">
+        <svg class="w-8 h-8 text-brand animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+        <span class="text-text-muted text-sm font-medium">正在保存登录状态...</span>
       </div>
     </div>
 
@@ -118,7 +131,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, nextTick } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useLayoutStore } from '../stores/layout'
 import { useModelStore } from '../stores/models'
 import type { PanelState } from '../types'
@@ -140,6 +153,40 @@ const isElectron = !!(window as any).electronAPI || typeof (window as any).requi
 const loadError = ref<string | null>(null)
 const webviewRef = ref<any>(null)
 const iframeRef = ref<HTMLIFrameElement | null>(null)
+
+// Restore cookies when model is loaded for the first time in this panel
+async function restoreModelCookies() {
+  if (!props.panel.modelId || !model.value) return
+  try {
+    if ((window as any).electronAPI?.restoreCookies) {
+      await (window as any).electronAPI.restoreCookies(props.panel.modelId, model.value.partition)
+    }
+  } catch (e) {
+    console.warn('Failed to restore cookies:', e)
+  }
+}
+
+// Webview mount handler — restore cookies only for the initial load (not reassigns)
+// The assignModel flow in store already handles save+restore for switches.
+// This handles the case where the component mounts with a pre-assigned model.
+onMounted(() => {
+  if (props.panel.modelId) {
+    restoreModelCookies()
+  }
+})
+
+// Save cookies on unmount (panel close or layout change that destroys this panel)
+onBeforeUnmount(async () => {
+  if (props.panel.modelId && model.value && isElectron) {
+    try {
+      if ((window as any).electronAPI?.saveCookies) {
+        await (window as any).electronAPI.saveCookies(props.panel.modelId, model.value.partition)
+      }
+    } catch (e) {
+      console.warn('Failed to save cookies on unmount:', e)
+    }
+  }
+})
 
 function handleRefresh() {
   loadError.value = null
@@ -172,6 +219,27 @@ function handleLoadError(event: any) {
   if (event.errorCode === -3) return // ignore aborted loads
   loadError.value = `无法连接到 ${model.value?.name || '模型'}，请检查网络连接`
   props.panel.isLoading = false
+}
+
+async function handleClose() {
+  const panel = props.panel
+  const currentModel = model.value
+  if (panel.closing || !currentModel) return
+
+  // 1. Show closing loading
+  layoutStore.setPanelClosing(panel.id, true)
+
+  try {
+    // 2. Save cookies — read from partition, compare with snapshot, write only if changed
+    if (isElectron && (window as any).electronAPI?.saveCookies) {
+      await (window as any).electronAPI.saveCookies(currentModel.id, currentModel.partition)
+    }
+  } catch (e) {
+    console.warn('Failed to save cookies:', e)
+  }
+
+  // 3. Destroy webview (no artificial delay needed — saveCookies handles its own I/O)
+  layoutStore.clearPanel(panel.id)
 }
 
 function handleTitleUpdate(event: any) {
