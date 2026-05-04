@@ -1,0 +1,12 @@
+appId: com.aimerge.app
+productName: AIMerge
+directories:
+  output: release
+files:
+  - dist/**/*
+  - "!node_modules"
+win:
+  target:
+    - target: portable
+      arch:
+        - x64

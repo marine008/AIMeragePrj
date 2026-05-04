@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Drag region for frameless window */
+.drag-region {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Webview styling */
+webview {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+}
+
+/* Resize handle */
+.resize-handle {
+  cursor: col-resize;
+  transition: background-color 0.15s ease;
+}
+.resize-handle:hover {
+  background-color: #6366f1 !important;
+}
+.resize-handle.vertical {
+  cursor: row-resize;
+}
+
+/* Panel transitions */
+.panel-transition {
+  transition: all 0.2s ease;
+}
+
+/* Model chip hover */
+.model-chip {
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.model-chip:hover {
+  border-color: #6366f1 !important;
+  background-color: #18181b !important;
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+/* Tooltip */
+.tooltip {
+  position: relative;
+}
+.tooltip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  background: #27272a;
+  color: #e4e4e7;
+  font-size: 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  margin-bottom: 4px;
+}
+.tooltip:hover::after {
+  opacity: 1;
+}

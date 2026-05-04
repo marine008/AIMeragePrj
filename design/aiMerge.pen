@@ -1,0 +1,1652 @@
+{
+  "version": "2.11",
+  "children": [
+    {
+      "type": "frame",
+      "id": "bi8Au",
+      "x": 0,
+      "y": 0,
+      "name": "Frame",
+      "clip": true,
+      "width": 800,
+      "height": 600,
+      "fill": "#FFFFFF",
+      "layout": "none"
+    },
+    {
+      "type": "frame",
+      "id": "q3yub",
+      "x": 0,
+      "y": 0,
+      "name": "AI Workspace",
+      "width": 1440,
+      "height": 900,
+      "fill": "#09090b",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "hZpYl",
+          "name": "TopBar",
+          "width": "fill_container",
+          "height": 52,
+          "fill": "#0c0c12",
+          "stroke": {
+            "align": "inside",
+            "thickness": {
+              "bottom": 1
+            },
+            "fill": "#1a1a2e"
+          },
+          "padding": [
+            0,
+            20
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "KmDN7",
+              "name": "logoArea",
+              "gap": 10,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "x6GPWN",
+                  "name": "logoBox",
+                  "width": 30,
+                  "height": 30,
+                  "fill": "#6366f1",
+                  "cornerRadius": 7,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "GCVnn",
+                      "fill": "#ffffff",
+                      "content": "AI",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "GP6BJ",
+                  "name": "logoText",
+                  "fill": "#f4f4f5",
+                  "content": "AIMerge",
+                  "fontFamily": "Inter",
+                  "fontSize": 17,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "BBIFA",
+              "name": "splitGroup",
+              "fill": "#18181b",
+              "cornerRadius": 8,
+              "gap": 3,
+              "padding": 2,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "bSURk",
+                  "name": "splitHBtn",
+                  "fill": "#6366f1",
+                  "cornerRadius": 6,
+                  "gap": 5,
+                  "padding": [
+                    6,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "B0IwIf",
+                      "width": 15,
+                      "height": 15,
+                      "iconFontName": "columns-2",
+                      "iconFontFamily": "lucide",
+                      "fill": "#ffffff"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Otnvh",
+                      "fill": "#ffffff",
+                      "content": "左右",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "IGyjd",
+                  "name": "splitVBtn",
+                  "cornerRadius": 6,
+                  "gap": 5,
+                  "padding": [
+                    6,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "g8FTj",
+                      "width": 15,
+                      "height": 15,
+                      "iconFontName": "rows-2",
+                      "iconFontFamily": "lucide",
+                      "fill": "#a1a1aa"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ilz3h",
+                      "fill": "#a1a1aa",
+                      "content": "上下",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "xGqYw",
+                  "name": "splitSingleBtn",
+                  "cornerRadius": 6,
+                  "gap": 5,
+                  "padding": [
+                    6,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "yyg7J",
+                      "width": 15,
+                      "height": 15,
+                      "iconFontName": "square",
+                      "iconFontFamily": "lucide",
+                      "fill": "#a1a1aa"
+                    },
+                    {
+                      "type": "text",
+                      "id": "P918Sn",
+                      "fill": "#a1a1aa",
+                      "content": "单窗",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "D5jtrO",
+                  "name": "splitQuadBtn",
+                  "cornerRadius": 6,
+                  "gap": 5,
+                  "padding": [
+                    6,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "G6OiV8",
+                      "width": 15,
+                      "height": 15,
+                      "iconFontName": "layout-grid",
+                      "iconFontFamily": "lucide",
+                      "fill": "#a1a1aa"
+                    },
+                    {
+                      "type": "text",
+                      "id": "AnwqV",
+                      "fill": "#a1a1aa",
+                      "content": "四格",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fneoh",
+              "name": "topRight",
+              "gap": 12,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Zl0Vp",
+                  "name": "newChatBtn",
+                  "fill": "#6366f1",
+                  "cornerRadius": 8,
+                  "gap": 6,
+                  "padding": [
+                    7,
+                    14
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "j7wpV8",
+                      "width": 14,
+                      "height": 14,
+                      "iconFontName": "plus",
+                      "iconFontFamily": "lucide",
+                      "fill": "#ffffff"
+                    },
+                    {
+                      "type": "text",
+                      "id": "SHAkT",
+                      "fill": "#ffffff",
+                      "content": "新建会话",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "icon_font",
+                  "id": "X4Dv3I",
+                  "name": "settingsGear",
+                  "width": 19,
+                  "height": 19,
+                  "iconFontName": "settings",
+                  "iconFontFamily": "lucide",
+                  "fill": "#71717a"
+                },
+                {
+                  "type": "frame",
+                  "id": "QELrh",
+                  "name": "linkModeChip",
+                  "fill": "#172554",
+                  "cornerRadius": 8,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 1,
+                    "fill": "#2563eb"
+                  },
+                  "gap": 6,
+                  "padding": [
+                    7,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "WLXdw",
+                      "width": 14,
+                      "height": 14,
+                      "iconFontName": "link-2",
+                      "iconFontFamily": "lucide",
+                      "fill": "#93c5fd"
+                    },
+                    {
+                      "type": "text",
+                      "id": "rUWoB",
+                      "fill": "#bfdbfe",
+                      "content": "联动提问",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "eQaeu",
+                  "name": "compareChip",
+                  "fill": "#18181b",
+                  "cornerRadius": 8,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": 1,
+                    "fill": "#27272a"
+                  },
+                  "gap": 6,
+                  "padding": [
+                    7,
+                    12
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "LZzq1",
+                      "width": 14,
+                      "height": 14,
+                      "iconFontName": "git-compare",
+                      "iconFontFamily": "lucide",
+                      "fill": "#a1a1aa"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Svjbm",
+                      "fill": "#a1a1aa",
+                      "content": "对比回答",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "CmB6d",
+          "name": "MainContent",
+          "width": "fill_container",
+          "height": "fill_container",
+          "fill": "#09090b",
+          "children": [
+            {
+              "type": "frame",
+              "id": "e0Hnr",
+              "name": "Left Panel",
+              "width": "fill_container",
+              "height": "fill_container",
+              "fill": "#09090b",
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "PrifJ",
+                  "name": "leftPanelHeader",
+                  "width": "fill_container",
+                  "height": 42,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": {
+                      "bottom": 1
+                    },
+                    "fill": "#1a1a2e"
+                  },
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "g3VLT",
+                      "name": "leftModelBadge",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "zq787",
+                          "name": "leftModelDot",
+                          "fill": "#22c55e",
+                          "width": 8,
+                          "height": 8
+                        },
+                        {
+                          "type": "text",
+                          "id": "RcE7q",
+                          "name": "leftModelName",
+                          "fill": "#e4e4e7",
+                          "content": "DeepSeek-V3",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "l5HHd",
+                          "name": "leftSessionTag",
+                          "fill": "#18181b",
+                          "cornerRadius": 12,
+                          "gap": 5,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon_font",
+                              "id": "e3fK9",
+                              "width": 12,
+                              "height": 12,
+                              "iconFontName": "message-square",
+                              "iconFontFamily": "lucide",
+                              "fill": "#71717a"
+                            },
+                            {
+                              "type": "text",
+                              "id": "FZ8rx",
+                              "fill": "#a1a1aa",
+                              "content": "市场分析 #12",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "M6z91",
+                      "name": "leftPanelActions",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon_font",
+                          "id": "X74PdI",
+                          "name": "leftClearBtn",
+                          "width": 15,
+                          "height": 15,
+                          "iconFontName": "trash-2",
+                          "iconFontFamily": "lucide",
+                          "fill": "#71717a"
+                        },
+                        {
+                          "type": "icon_font",
+                          "id": "GUMCr",
+                          "name": "leftMenuBtn",
+                          "width": 15,
+                          "height": 15,
+                          "iconFontName": "ellipsis-vertical",
+                          "iconFontFamily": "lucide",
+                          "fill": "#71717a"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "t8yfN",
+                  "name": "Chat Area",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "fill": "#09090b",
+                  "layout": "vertical",
+                  "gap": 16,
+                  "padding": [
+                    0,
+                    20
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "U7O7h",
+                      "name": "leftChatScroll",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": 20,
+                      "padding": [
+                        20,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "vbinl",
+                          "name": "leftMsg1",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "YioZ6",
+                              "name": "leftAvatar1",
+                              "width": 32,
+                              "height": 32,
+                              "fill": "#6366f1",
+                              "cornerRadius": 16,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "tjfl4",
+                                  "fill": "#ffffff",
+                                  "content": "D",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "jAM0H",
+                              "name": "leftBubble1",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "C2rec",
+                                  "name": "leftBubble1Text",
+                                  "fill": "#18181b",
+                                  "cornerRadius": [
+                                    0,
+                                    12,
+                                    12,
+                                    12
+                                  ],
+                                  "layout": "vertical",
+                                  "padding": [
+                                    12,
+                                    16
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "wQuDu",
+                                      "fill": "#e4e4e7",
+                                      "content": "您好！我是 DeepSeek-V3，有什么可以帮助您的？",
+                                      "lineHeight": 1.6,
+                                      "fontFamily": "Inter",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "UdNV1",
+                          "name": "leftMsg2",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "justifyContent": "end",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "gXu67",
+                              "name": "leftBubble2",
+                              "layout": "vertical",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "fFVtH",
+                                  "name": "leftBubble2Text",
+                                  "fill": "#312e81",
+                                  "cornerRadius": [
+                                    12,
+                                    0,
+                                    12,
+                                    12
+                                  ],
+                                  "layout": "vertical",
+                                  "padding": [
+                                    12,
+                                    16
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "i8y67v",
+                                      "fill": "#e0e7ff",
+                                      "content": "请帮我分析一下最近的市场趋势",
+                                      "lineHeight": 1.6,
+                                      "fontFamily": "Inter",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "mAS06",
+                          "name": "leftMsg3",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "UlcPn",
+                              "name": "leftAvatar3",
+                              "width": 32,
+                              "height": 32,
+                              "fill": "#6366f1",
+                              "cornerRadius": 16,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Akor2",
+                                  "fill": "#ffffff",
+                                  "content": "D",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "XZPO3",
+                              "name": "leftBubble3",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "QGEDZ",
+                                  "name": "leftBubble3Text",
+                                  "fill": "#18181b",
+                                  "cornerRadius": [
+                                    0,
+                                    12,
+                                    12,
+                                    12
+                                  ],
+                                  "layout": "vertical",
+                                  "padding": [
+                                    12,
+                                    16
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "jyHSw",
+                                      "fill": "#e4e4e7",
+                                      "content": "好的，让我为您整理近期市场动态：\n\n1. 科技板块持续走强，AI领域投资热度不减\n2. 新能源赛道出现分化\n3. 消费复苏信号明显\n\n需要我深入分析哪个方向？",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "Inter",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "uvpIV",
+                  "name": "leftInputBar",
+                  "width": "fill_container",
+                  "height": 64,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": {
+                      "top": 1
+                    },
+                    "fill": "#1a1a2e"
+                  },
+                  "gap": 10,
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "O9WWax",
+                      "name": "leftTextField",
+                      "width": "fill_container",
+                      "height": 40,
+                      "fill": "#18181b",
+                      "cornerRadius": 20,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1,
+                        "fill": "#27272a"
+                      },
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "cmERn",
+                          "fill": "#52525b",
+                          "content": "输入消息...",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "IC9ow",
+                      "name": "leftSendBtn",
+                      "width": 40,
+                      "height": 40,
+                      "fill": "#6366f1",
+                      "cornerRadius": 20,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon_font",
+                          "id": "Gthm5",
+                          "width": 18,
+                          "height": 18,
+                          "iconFontName": "arrow-up",
+                          "iconFontFamily": "lucide",
+                          "fill": "#ffffff"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "efQyb",
+                      "name": "leftAttachBtn",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#18181b",
+                      "cornerRadius": 18,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1,
+                        "fill": "#27272a"
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon_font",
+                          "id": "WyXgp",
+                          "width": 16,
+                          "height": 16,
+                          "iconFontName": "paperclip",
+                          "iconFontFamily": "lucide",
+                          "fill": "#71717a"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "IQlhZ",
+              "name": "divider",
+              "width": 10,
+              "height": "fill_container",
+              "fill": "#09090b",
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "u9yQXW",
+                  "name": "Resizable Split Handle",
+                  "width": 10,
+                  "height": 44,
+                  "fill": "#18181b",
+                  "cornerRadius": 8,
+                  "layout": "vertical",
+                  "gap": 3,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "Re6pJ",
+                      "fill": "#52525b",
+                      "width": 3,
+                      "height": 3
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "gJm08",
+                      "fill": "#52525b",
+                      "width": 3,
+                      "height": 3
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "S0JSf",
+                      "fill": "#52525b",
+                      "width": 3,
+                      "height": 3
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "S9IOvF",
+              "name": "Right Panel",
+              "width": "fill_container",
+              "height": "fill_container",
+              "fill": "#09090b",
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "L80Psj",
+                  "name": "rightPanelHeader",
+                  "width": "fill_container",
+                  "height": 42,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": {
+                      "bottom": 1
+                    },
+                    "fill": "#1a1a2e"
+                  },
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "n0EIv",
+                      "name": "rightModelBadge",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "TIO4y",
+                          "name": "rightModelDot",
+                          "fill": "#3b82f6",
+                          "width": 8,
+                          "height": 8
+                        },
+                        {
+                          "type": "text",
+                          "id": "D6DME",
+                          "name": "rightModelName",
+                          "fill": "#e4e4e7",
+                          "content": "Kimi",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "LgmzC",
+                          "name": "rightSessionTag",
+                          "fill": "#18181b",
+                          "cornerRadius": 12,
+                          "gap": 5,
+                          "padding": [
+                            3,
+                            8
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon_font",
+                              "id": "WtbNG",
+                              "width": 12,
+                              "height": 12,
+                              "iconFontName": "file-text",
+                              "iconFontFamily": "lucide",
+                              "fill": "#71717a"
+                            },
+                            {
+                              "type": "text",
+                              "id": "KVeyn",
+                              "fill": "#a1a1aa",
+                              "content": "文档总结 #03",
+                              "fontFamily": "Inter",
+                              "fontSize": 11,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "nfqSI",
+                      "name": "rightPanelActions",
+                      "gap": 6,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon_font",
+                          "id": "MSmYX",
+                          "name": "rightClearBtn",
+                          "width": 15,
+                          "height": 15,
+                          "iconFontName": "trash-2",
+                          "iconFontFamily": "lucide",
+                          "fill": "#71717a"
+                        },
+                        {
+                          "type": "icon_font",
+                          "id": "U1xkf",
+                          "name": "rightMenuBtn",
+                          "width": 15,
+                          "height": 15,
+                          "iconFontName": "ellipsis-vertical",
+                          "iconFontFamily": "lucide",
+                          "fill": "#71717a"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "F0LESw",
+                  "name": "rightChatArea",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "fill": "#09090b",
+                  "layout": "vertical",
+                  "gap": 16,
+                  "padding": [
+                    0,
+                    20
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "m6yzn",
+                      "name": "rightChatScroll",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": 20,
+                      "padding": [
+                        20,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "oU5YO",
+                          "name": "rightMsg1",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "dT9tM",
+                              "name": "rightAvatar1",
+                              "width": 32,
+                              "height": 32,
+                              "fill": "#3b82f6",
+                              "cornerRadius": 16,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "R8Tlls",
+                                  "fill": "#ffffff",
+                                  "content": "K",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "g8Jm4",
+                              "name": "rightBubble1",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "LV0bw",
+                                  "name": "rightBubble1Text",
+                                  "fill": "#18181b",
+                                  "cornerRadius": [
+                                    0,
+                                    12,
+                                    12,
+                                    12
+                                  ],
+                                  "layout": "vertical",
+                                  "padding": [
+                                    12,
+                                    16
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "T4rNC",
+                                      "fill": "#e4e4e7",
+                                      "content": "你好！我是 Kimi，擅长长文本处理，有什么需要？",
+                                      "lineHeight": 1.6,
+                                      "fontFamily": "Inter",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "J4m8C2",
+                          "name": "rightMsg2",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "justifyContent": "end",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "tFi08",
+                              "name": "rightBubble2",
+                              "layout": "vertical",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "OvIzg",
+                                  "name": "rightBubble2Text",
+                                  "fill": "#1e3a5f",
+                                  "cornerRadius": [
+                                    12,
+                                    0,
+                                    12,
+                                    12
+                                  ],
+                                  "layout": "vertical",
+                                  "padding": [
+                                    12,
+                                    16
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "DcYAl",
+                                      "fill": "#dbeafe",
+                                      "content": "帮我总结这份文档的核心要点",
+                                      "lineHeight": 1.6,
+                                      "fontFamily": "Inter",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "QKQHu",
+                          "name": "rightMsg3",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "HbnJR",
+                              "name": "rightAvatar3",
+                              "width": 32,
+                              "height": 32,
+                              "fill": "#3b82f6",
+                              "cornerRadius": 16,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "z4ffin",
+                                  "fill": "#ffffff",
+                                  "content": "K",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "GkSO8",
+                              "name": "rightBubble3",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 6,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "BdmPO",
+                                  "name": "rightBubble3Text",
+                                  "fill": "#18181b",
+                                  "cornerRadius": [
+                                    0,
+                                    12,
+                                    12,
+                                    12
+                                  ],
+                                  "layout": "vertical",
+                                  "padding": [
+                                    12,
+                                    16
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "W9ZZNL",
+                                      "fill": "#e4e4e7",
+                                      "content": "已为您总结文档要点：\n\n核心主题：AI技术发展趋势\n关键发现：\n• 大模型参数规模持续增长\n• 多模态能力成为标配\n• 推理成本大幅下降\n\n需要详细展开某个要点吗？",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "Inter",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ymbmY",
+                  "name": "rightInputBar",
+                  "width": "fill_container",
+                  "height": 64,
+                  "stroke": {
+                    "align": "inside",
+                    "thickness": {
+                      "top": 1
+                    },
+                    "fill": "#1a1a2e"
+                  },
+                  "gap": 10,
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ECWiW",
+                      "name": "rightTextField",
+                      "width": "fill_container",
+                      "height": 40,
+                      "fill": "#18181b",
+                      "cornerRadius": 20,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1,
+                        "fill": "#27272a"
+                      },
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "OrzbI",
+                          "fill": "#52525b",
+                          "content": "输入消息...",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "hOwJE",
+                      "name": "rightSendBtn",
+                      "width": 40,
+                      "height": 40,
+                      "fill": "#3b82f6",
+                      "cornerRadius": 20,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon_font",
+                          "id": "I3leBm",
+                          "width": 18,
+                          "height": 18,
+                          "iconFontName": "arrow-up",
+                          "iconFontFamily": "lucide",
+                          "fill": "#ffffff"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "CUH5T",
+                      "name": "rightAttachBtn",
+                      "width": 36,
+                      "height": 36,
+                      "fill": "#18181b",
+                      "cornerRadius": 18,
+                      "stroke": {
+                        "align": "inside",
+                        "thickness": 1,
+                        "fill": "#27272a"
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon_font",
+                          "id": "I7XEx",
+                          "width": 16,
+                          "height": 16,
+                          "iconFontName": "paperclip",
+                          "iconFontFamily": "lucide",
+                          "fill": "#71717a"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "uTevC",
+          "name": "Model Selector",
+          "width": "fill_container",
+          "height": 62,
+          "fill": "#0c0c12",
+          "stroke": {
+            "align": "inside",
+            "thickness": {
+              "top": 1
+            },
+            "fill": "#1a1a2e"
+          },
+          "gap": 12,
+          "padding": [
+            0,
+            16
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "tIane",
+              "name": "modelSelectLabel",
+              "fill": "#71717a",
+              "content": "模型选择",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "600"
+            },
+            {
+              "type": "frame",
+              "id": "vaDJN",
+              "name": "modelChipDeepseek",
+              "fill": "#1e1b4b",
+              "cornerRadius": 20,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1.5,
+                "fill": "#6366f1"
+              },
+              "gap": 8,
+              "padding": [
+                8,
+                14
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "bS84B",
+                  "fill": "#22c55e",
+                  "width": 7,
+                  "height": 7
+                },
+                {
+                  "type": "text",
+                  "id": "n0dcg",
+                  "fill": "#c7d2fe",
+                  "content": "DeepSeek",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "nBUci",
+              "name": "modelChipKimi",
+              "fill": "#0c0c12",
+              "cornerRadius": 20,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#27272a"
+              },
+              "gap": 8,
+              "padding": [
+                8,
+                14
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "YsTRC",
+                  "fill": "#3b82f6",
+                  "width": 7,
+                  "height": 7
+                },
+                {
+                  "type": "text",
+                  "id": "bomwL",
+                  "fill": "#a1a1aa",
+                  "content": "Kimi",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "K628x",
+              "name": "modelChipDoubao",
+              "fill": "#0c0c12",
+              "cornerRadius": 20,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#27272a"
+              },
+              "gap": 8,
+              "padding": [
+                8,
+                14
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "mTuTk",
+                  "fill": "#f59e0b",
+                  "width": 7,
+                  "height": 7
+                },
+                {
+                  "type": "text",
+                  "id": "n4ULUw",
+                  "fill": "#a1a1aa",
+                  "content": "豆包",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "gxorq",
+              "name": "modelChipQwen",
+              "fill": "#0c0c12",
+              "cornerRadius": 20,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#27272a"
+              },
+              "gap": 8,
+              "padding": [
+                8,
+                14
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "PtcdZ",
+                  "fill": "#8b5cf6",
+                  "width": 7,
+                  "height": 7
+                },
+                {
+                  "type": "text",
+                  "id": "nZ43j",
+                  "fill": "#a1a1aa",
+                  "content": "Qwen",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "W5aIw",
+              "name": "modelChipClaude",
+              "fill": "#0c0c12",
+              "cornerRadius": 20,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#27272a"
+              },
+              "gap": 8,
+              "padding": [
+                8,
+                14
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "R9uYPH",
+                  "fill": "#ef4444",
+                  "width": 7,
+                  "height": 7
+                },
+                {
+                  "type": "text",
+                  "id": "Q8Qnh2",
+                  "fill": "#a1a1aa",
+                  "content": "Claude",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "RIhiq",
+              "name": "modelChipGPT",
+              "fill": "#0c0c12",
+              "cornerRadius": 20,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#27272a"
+              },
+              "gap": 8,
+              "padding": [
+                8,
+                14
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "zct7s",
+                  "fill": "#10b981",
+                  "width": 7,
+                  "height": 7
+                },
+                {
+                  "type": "text",
+                  "id": "s6o84t",
+                  "fill": "#a1a1aa",
+                  "content": "GPT-4",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "GY6b6",
+              "name": "bottomSpacer",
+              "width": "fill_container",
+              "height": 1,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "rSY6j",
+                  "name": "modelHint",
+                  "width": "fill_container",
+                  "gap": 6,
+                  "justifyContent": "end",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "y1Cf7",
+                      "width": 13,
+                      "height": 13,
+                      "iconFontName": "mouse-pointer-2",
+                      "iconFontFamily": "lucide",
+                      "fill": "#52525b"
+                    },
+                    {
+                      "type": "text",
+                      "id": "dEMtf",
+                      "fill": "#52525b",
+                      "content": "拖拽模型到底部或任意分屏，即可新建/替换会话",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "mXK0E",
+              "name": "addModelBtn",
+              "width": 34,
+              "height": 34,
+              "fill": "#18181b",
+              "cornerRadius": 17,
+              "stroke": {
+                "align": "inside",
+                "thickness": 1,
+                "fill": "#27272a"
+              },
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "vOQA5",
+                  "width": 16,
+                  "height": 16,
+                  "iconFontName": "plus",
+                  "iconFontFamily": "lucide",
+                  "fill": "#71717a"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "YVHRO",
+              "name": "activePanelsNote",
+              "fill": "#111827",
+              "cornerRadius": 14,
+              "gap": 5,
+              "padding": [
+                6,
+                10
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "Sd4Ex",
+                  "width": 13,
+                  "height": 13,
+                  "iconFontName": "monitor-dot",
+                  "iconFontFamily": "lucide",
+                  "fill": "#60a5fa"
+                },
+                {
+                  "type": "text",
+                  "id": "E9ps8A",
+                  "fill": "#93c5fd",
+                  "content": "2 个在线窗口",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
