@@ -10,6 +10,17 @@ export const useModelStore = defineStore('models', () => {
   const addModel = (model: AIModel) => {
     if (!models.value.find(m => m.id === model.id)) {
       models.value.push(model)
+      // Also register in cookies.json so the main process knows about it
+      const api = (window as any).electronAPI
+      if (api?.registerModel) {
+        api.registerModel(model.id, model.name, model.url).then((result: any) => {
+          if (result?.success) {
+            console.log(`[models] Registered ${model.id} in cookies.json`)
+          } else {
+            console.warn(`[models] Failed to register ${model.id}:`, result?.error)
+          }
+        })
+      }
     }
   }
 

@@ -14,5 +14,6 @@ interface Window {
     platform: string
     saveCookies: (modelId: string, partition: string) => Promise<{ success: boolean; changed?: boolean; error?: string }>
     restoreCookies: (modelId: string, partition: string) => Promise<{ success: boolean; restored?: number; error?: string }>
+    registerModel: (modelId: string, name: string, url: string) => Promise<{ success: boolean; error?: string }>
   }
 }

@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { ref, computed, nextTick } from 'vue'
 import type { LayoutMode, PanelState } from '../types'
 
 let panelCounter = 0
@@ -59,33 +59,51 @@ export const useLayoutStore = defineStore('layout', () => {
     const panel = panels.value.find(p => p.id === panelId)
     if (!panel) return
 
-    // 1. If panel already has a model, save its cookies before switching
-    if (panel.modelId && panel.modelId !== modelId) {
+    // Skip if already showing this model
+    if (panel.modelId === modelId) {
+      console.log('[assignModel] Already showing', modelId, '- skipped')
+      return
+    }
+
+    // 1. Save cookies of old model
+    if (panel.modelId) {
       const oldModel = panel.modelId
-      // partition naming convention: persist:{modelId}
       const oldPartition = `persist:${oldModel}`
+      console.log('[assignModel] Saving cookies for', oldModel, 'partition:', oldPartition)
       try {
-        if ((window as any).electronAPI?.saveCookies) {
-          await (window as any).electronAPI.saveCookies(oldModel, oldPartition)
+        const api = (window as any).electronAPI
+        console.log('[assignModel] electronAPI available:', !!api, 'saveCookies:', !!api?.saveCookies)
+        if (api?.saveCookies) {
+          const result = await api.saveCookies(oldModel, oldPartition)
+          console.log('[assignModel] saveCookies result:', result)
         }
       } catch (e) {
-        console.warn(`Failed to save cookies for ${oldModel}:`, e)
+        console.warn(`[assignModel] Failed to save cookies for ${oldModel}:`, e)
       }
     }
 
-    // 2. Switch model
-    panel.modelId = modelId
+    // 2. Destroy old webview by clearing modelId, then rebuild with new one
+    panel.modelId = null
     panel.isLoading = true
-    panel.title = `会话`
+    panel.title = '切换中...'
 
-    // 3. Restore saved cookies for the new model
+    await nextTick()
+
+    // 3. Assign new model (triggers webview recreation with correct partition)
+    panel.modelId = modelId
+    panel.title = '会话'
+
+    // 4. Restore saved cookies for the new model
     const newPartition = `persist:${modelId}`
+    console.log('[assignModel] Restoring cookies for', modelId, 'partition:', newPartition)
     try {
-      if ((window as any).electronAPI?.restoreCookies) {
-        await (window as any).electronAPI.restoreCookies(modelId, newPartition)
+      const api = (window as any).electronAPI
+      if (api?.restoreCookies) {
+        const result = await api.restoreCookies(modelId, newPartition)
+        console.log('[assignModel] restoreCookies result:', result)
       }
     } catch (e) {
-      console.warn(`Failed to restore cookies for ${modelId}:`, e)
+      console.warn(`[assignModel] Failed to restore cookies for ${modelId}:`, e)
     }
   }
 
